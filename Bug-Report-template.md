@@ -17,16 +17,14 @@ require 'chrono_model'
 require 'minitest/autorun'
 require 'logger'
 
-# Needs a database called `chronomodel_test` with `btree gist` extension:
-# Run in `psql`:
-#   CREATE DATABASE chronomodel_test;
-#   \c chronomodel_test;
-#   CREATE EXTENSION IF NOT EXISTS btree_gist;
+# Needs a database called `chronomodel_test`
 
 ActiveRecord::Base.establish_connection(adapter: 'chronomodel', database: 'chronomodel_test')
 ActiveRecord::Base.logger = Logger.new($stdout)
 
 ActiveRecord::Schema.define do
+  enable_extension :btree_gist
+
   create_table :posts, force: true, temporal: true do |t|
     t.timestamps
   end
